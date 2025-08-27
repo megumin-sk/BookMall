@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.woniu.mapper.BookMapper">
+    <update id="update">
+    </update>
+    <update id="batchUpdateBuyCount" parameterType="com.woniu.entity.Cart">
+    <foreach collection="list" item="item" separator=";">
+        update t_book set buyCount = buyCount + #{item.buyNum},
+        storeCount = storeCount - #{item.buyNum}
+        where id = #{item.bookId}
+    </foreach>
+</update>
+
+    <select id="queryAll" resultType="com.woniu.entity.Book">
+        select id,name,price,typeId,provider,author,imgSrc from t_book
+        where status=2
+    </select>
+    <select id="queryById" resultType="com.woniu.entity.Book">
+        select id,name,provider,price,imgSrc,author,storeCount
+        from t_book
+        where id=#{id}
+    </select>
+    <select id="queryByIds" parameterType="int" resultType="com.woniu.entity.Book">
+        select
+        id, name, provider, author,
+        price, imgSrc, storeCount, buyCount, readCount
+        from
+        t_book
+        where
+        id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

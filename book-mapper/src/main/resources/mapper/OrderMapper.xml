@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.woniu.mapper.OrderMapper">
+    <insert id="addOrder">
+        insert into t_order
+        values (#{orderNum},#{totalPrice},#{userId},#{addressId},#{createTime},#{status})
+    </insert>
+    <insert id="addOrderBatch" parameterType="com.woniu.entity.OrderItem">
+        insert into t_orderitem (bookId, bookName, price, buyCount, sumPrice, orderId, createTime) VALUES
+        <foreach collection="list" item = "item" separator=",">
+            (#{item.bookId},#{item.bookName},#{item.price},#{item.buyCount},#{item.sumPrice},#{item.orderId},#{item.createTime})
+        </foreach>
+    </insert>
+    <update id="updateStatusByOrderNum">
+        update t_order
+        set status = 4
+        where orderNum = #{orderNum}
+    </update>
+    <select id="queryStatus" resultType="com.woniu.entity.Order">
+        select status from t_order
+        where orderNum=#{orderNum}
+    </select>
+    <select id="queryByOrderNum" resultType="com.woniu.entity.Order">
+        select * from t_order
+        where orderNum= #{orderNum}
+    </select>
+
+</mapper>

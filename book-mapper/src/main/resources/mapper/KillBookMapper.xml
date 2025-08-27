@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.woniu.mapper.KillBookMapper">
+<resultMap id="KillBook" type="killBook">
+    <id property="id" column="id"/>
+    <result property="bookId" column="bookId"/>
+    <result property="startTime" column="startTime"/>
+    <result property="endTime" column="endTime"/>
+    <result property="killNum" column="killNum"/>
+    <result property="oldPrice" column="oldPrice"/>
+    <result property="discountPrice" column="discountPrice"/>
+    <result property="status" column="status"/>
+    <result property="imgSrc" column="imgSrc"/>
+    <result property="bookName" column="bookName"/>
+    <result property="provider" column="provider"/>
+</resultMap>
+    <insert id="addKillBook">
+        insert into t_killgood(bookId,startTime,endTime,killNum,oldPrice,discountPrice,imgSrc,bookName,provider) values (#{bookId},#{startTime},#{endTime},#{killNum},#{oldPrice},#{discountPrice},#{imgSrc},#{bookName},#{provider})
+    </insert>
+    <insert id="addKillOrder">
+        insert into t_kill_order(killOrderNum,userId,bookId,addressId,price,createTime,killNum,status) values (#{killOrderNum},#{userId},#{bookId},#{addressId},#{price},now(),#{killNum},1)
+    </insert>
+    <select id="queryAll" resultMap="KillBook">
+        select * from t_killgood
+    </select>
+    <select id="queryByKillNum" resultType="com.woniu.entity.KillOrder">
+        select * from t_kill_order
+        where killOrderNum=#{killOrderNum}
+    </select>
+</mapper>

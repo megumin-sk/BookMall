@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  redis:
+    port: 6379 #端口号
+    host: localhost #ip地址
+    database: 0 #选择的数据库
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  application:
+    name: bookMall
+  datasource:
+    url: jdbc:mysql://localhost:3306/bookmall?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  rabbitmq:
+    host: localhost
+    port: 5672
+    virtual-host: /book35
+    username: guest
+    password: guest
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 1
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.woniu.entity #别名扫描
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #打印日志
+    map-underscore-to-camel-case: true
+minio:
+  endpoint: http://localhost:9000
+  access-key: liu
+  secret-key: 12345678
