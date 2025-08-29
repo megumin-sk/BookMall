@@ -20,7 +20,6 @@ server.interceptors.request.use(config=>{
 })
 
 server.interceptors.response.use(resp=>{
-  console.log(resp.data)
   if (resp.data.code === 1002){
     ElMessage.error("登录状态已失效，请重新登录")
     sessionStorage.removeItem("token")

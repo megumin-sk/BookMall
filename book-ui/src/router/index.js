@@ -26,7 +26,6 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-    // 定义不需要登录就可以访问的路径白名单
     const whiteList = ['/login', '/index'];
 
     // 检查sessionStorage中是否存在token
@@ -37,7 +36,7 @@ router.beforeEach((to, from, next) => {
         next();
     } else {
         // 如果没有token
-        if (whiteList.includes(to.path) || to.path.startsWith('/bookDetail')) {
+        if (whiteList.includes(to.path)) {
             next();
         } else {
             // 如果要去的地方不是白名单里的，则强制跳转到登录页
